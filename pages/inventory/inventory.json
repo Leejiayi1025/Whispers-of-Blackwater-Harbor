@@ -1,0 +1,11 @@
+{
+  "usingComponents": {},
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#050505",
+  "navigationBarTitleText": "物品栏",
+  "backgroundColor": "#050505",
+  "backgroundTextStyle": "dark",
+  "disableScroll": true,
+  "enablePullDownRefresh": false
+}

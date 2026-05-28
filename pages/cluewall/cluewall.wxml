@@ -1,0 +1,196 @@
+<!-- pages/cluewall/cluewall.wxml - 线索墙推理界面 -->
+<view class="cluewall-page">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view
+      class="nav-back"
+      bindtap="onBack"
+      hover-class="button-hover"
+    >
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">线索墙</text>
+    <view
+      class="nav-close"
+      bindtap="onClose"
+      hover-class="button-hover"
+    >
+      <text class="close-icon">✕</text>
+    </view>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 左侧线索列表 -->
+    <view class="clue-sidebar">
+      <!-- 筛选标签 -->
+      <view class="filter-tabs">
+        <view
+          class="filter-tab {{currentFilter === 'all' ? 'tab-active' : ''}}"
+          bindtap="onFilterChange"
+          data-filter="all"
+        >
+          <text class="tab-text">全部</text>
+        </view>
+        <view
+          class="filter-tab {{currentFilter === 'item' ? 'tab-active' : ''}}"
+          bindtap="onFilterChange"
+          data-filter="item"
+        >
+          <text class="tab-text">物品</text>
+        </view>
+        <view
+          class="filter-tab {{currentFilter === 'text' ? 'tab-active' : ''}}"
+          bindtap="onFilterChange"
+          data-filter="text"
+        >
+          <text class="tab-text">文本</text>
+        </view>
+        <view
+          class="filter-tab {{currentFilter === 'scene' ? 'tab-active' : ''}}"
+          bindtap="onFilterChange"
+          data-filter="scene"
+        >
+          <text class="tab-text">现场</text>
+        </view>
+      </view>
+
+      <!-- 线索列表 -->
+      <scroll-view
+        class="clue-list"
+        scroll-y
+        scroll-with-animation
+      >
+        <view
+          class="clue-item {{selectedClue && selectedClue.id === clue.id ? 'clue-selected' : ''}}"
+          wx:for="{{filteredClues}}"
+          wx:key="id"
+          bindtap="onClueSelect"
+          data-clue="{{item}}"
+          data-id="{{item.id}}"
+        >
+          <image
+            class="clue-thumbnail"
+            src="{{item.thumbnail}}"
+            mode="aspectFill"
+          />
+          <view class="clue-info">
+            <text class="clue-name">{{item.name}}</text>
+            <text class="clue-type">{{item.typeName}}</text>
+          </view>
+          <view
+            class="clue-badge"
+            wx:if="{{item.isNew}}"
+          >
+            <text class="badge-text">新</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 右侧推理画布 -->
+    <view class="reasoning-canvas">
+      <!-- 画布内容 -->
+      <canvas
+        class="canvas"
+        canvas-id="reasoningCanvas"
+        id="reasoningCanvas"
+        bindtouchstart="onCanvasTouchStart"
+        bindtouchmove="onCanvasTouchMove"
+        bindtouchend="onCanvasTouchEnd"
+        bindtap="onCanvasTap"
+      />
+
+      <!-- 已放置的线索 -->
+      <view
+        class="placed-clue"
+        wx:for="{{placedClues}}"
+        wx:key="id"
+        style="left: {{item.x}}px; top: {{item.y}}px;"
+        bindtap="onPlacedClueTap"
+        data-clue="{{item}}"
+        data-id="{{item.id}}"
+      >
+        <view class="placed-clue-content">
+          <image
+            class="placed-clue-icon"
+            src="{{item.thumbnail}}"
+            mode="aspectFit"
+          />
+          <text class="placed-clue-name">{{item.name}}</text>
+        </view>
+        <view
+          class="placed-clue-delete"
+          catchtap="onDeletePlacedClue"
+          data-id="{{item.id}}"
+        >
+          <text class="delete-icon">✕</text>
+        </view>
+      </view>
+
+      <!-- 连接线 -->
+      <svg class="connection-lines" wx:if="{{connections.length > 0}}">
+        <line
+          wx:for="{{connections}}"
+          wx:key="id"
+          class="connection-line"
+          x1="{{item.x1}}"
+          y1="{{item.y1}}"
+          x2="{{item.x2}}"
+          y2="{{item.y2}}"
+        />
+        <circle
+          wx:for="{{connections}}"
+          wx:key="id"
+          class="connection-dot"
+          cx="{{item.x1}}"
+          cy="{{item.y1}}"
+          r="4"
+        />
+        <circle
+          wx:for="{{connections}}"
+          wx:key="id"
+          class="connection-dot"
+          cx="{{item.x2}}"
+          cy="{{item.y2}}"
+          r="4"
+        />
+      </svg>
+
+      <!-- 交互提示 -->
+      <view class="canvas-hint" wx:if="{{placedClues.length === 0}}">
+        <text class="hint-text">从左侧拖拽线索到画布上进行推理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view
+      class="bottom-button"
+      bindtap="onClearCanvas"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">🗑️</text>
+      <text class="button-text">清空画布</text>
+    </view>
+
+    <view
+      class="bottom-button primary-button"
+      bindtap="onSaveReasoning"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">💾</text>
+      <text class="button-text">保存推理</text>
+    </view>
+
+    <view
+      class="bottom-button"
+      bindtap="onReturnToGame"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">🎮</text>
+      <text class="button-text">返回游戏</text>
+    </view>
+  </view>
+</view>

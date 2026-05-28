@@ -1,0 +1,151 @@
+/* pages/pause/pause.wxss - 暂停界面样式 */
+
+.pause-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 5, 5, 0.8);
+}
+
+.pause-content {
+  position: relative;
+  z-index: 1;
+  width: 600rpx;
+  background-color: rgba(32, 31, 31, 0.95);
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 16rpx;
+  padding: 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40rpx;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 标题 */
+.pause-title {
+  font-size: 40rpx;
+  color: #e5e2e1;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+/* 按钮组 */
+.pause-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.pause-button {
+  width: 100%;
+  height: 100rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.pause-button:active {
+  transform: scale(0.95);
+  background-color: rgba(28, 27, 27, 1);
+  border-color: #7A1616;
+}
+
+.exit-button {
+  border-color: rgba(147, 0, 10, 0.4);
+}
+
+.exit-button:active {
+  background-color: rgba(122, 22, 22, 0.3);
+}
+
+.button-icon {
+  font-size: 32rpx;
+}
+
+.button-text {
+  font-size: 28rpx;
+  color: #e5e2e1;
+  letter-spacing: 0.1em;
+}
+
+/* 提示文字 */
+.pause-hint {
+  font-size: 24rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+}
+
+/* 按钮悬停效果 */
+.button-hover {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  .pause-content {
+    width: 90%;
+    padding: 32rpx 24rpx;
+  }
+
+  .pause-title {
+    font-size: 36rpx;
+  }
+
+  .pause-button {
+    height: 80rpx;
+  }
+
+  .button-text {
+    font-size: 24rpx;
+  }
+}
+
+@media (max-height: 600px) {
+  .pause-content {
+    gap: 24rpx;
+    padding: 24rpx 20rpx;
+  }
+
+  .pause-buttons {
+    gap: 16rpx;
+  }
+
+  .pause-button {
+    height: 70rpx;
+  }
+}

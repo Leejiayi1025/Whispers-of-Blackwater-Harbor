@@ -1,0 +1,11 @@
+{
+  "usingComponents": {},
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#050505",
+  "navigationBarTitleText": "存档管理",
+  "backgroundColor": "#050505",
+  "backgroundTextStyle": "dark",
+  "disableScroll": true,
+  "enablePullDownRefresh": false
+}

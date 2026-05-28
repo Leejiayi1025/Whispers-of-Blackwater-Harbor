@@ -1,0 +1,424 @@
+/* pages/cluedetail/cluedetail.wxss - 线索档案详情页样式 */
+
+.cluedetail-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 顶部导航栏 */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 88rpx 32rpx 24rpx;
+  background: linear-gradient(to bottom, #050505, transparent);
+  z-index: 50;
+}
+
+.nav-back, .nav-settings {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.nav-back:active, .nav-settings:active {
+  opacity: 0.7;
+}
+
+.back-icon, .settings-icon {
+  font-size: 36rpx;
+  color: #dac1bf;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  color: #ffb3ad;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 主要内容区域 */
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 左侧线索列表 */
+.clue-sidebar {
+  width: 250rpx;
+  background-color: rgba(14, 14, 14, 0.9);
+  border-right: 1px solid rgba(84, 67, 65, 0.3);
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+
+.sidebar-header {
+  padding: 16rpx;
+  border-bottom: 1px solid rgba(84, 67, 65, 0.2);
+}
+
+.sidebar-title {
+  font-size: 18rpx;
+  color: #dac1bf;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.clue-list {
+  flex: 1;
+  padding: 8rpx;
+}
+
+.clue-item {
+  padding: 24rpx 16rpx;
+  border-bottom: 1px solid rgba(84, 67, 65, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clue-item:active {
+  background-color: rgba(28, 27, 27, 0.6);
+}
+
+.clue-selected {
+  background-color: rgba(122, 22, 22, 0.2);
+  border-left: 4px solid #7A1616;
+}
+
+.clue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.clue-id {
+  font-size: 18rpx;
+  color: #dac1bf;
+  letter-spacing: 0.1em;
+}
+
+.clue-badge {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #7A1616;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(122, 22, 22, 0.6);
+}
+
+.badge-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clue-name {
+  font-size: 28rpx;
+  color: #e5e2e1;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.clue-selected .clue-name {
+  color: #ffb3ad;
+}
+
+/* 右侧线索详情 */
+.clue-detail {
+  flex: 1;
+  position: relative;
+  background-color: rgba(5, 5, 5, 0.4);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.detail-content {
+  height: 100%;
+  padding: 32rpx;
+}
+
+/* 档案头部 */
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 24rpx;
+  border-bottom: 2px solid rgba(5, 5, 5, 0.2);
+  margin-bottom: 32rpx;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.detail-title {
+  font-size: 36rpx;
+  color: rgba(5, 5, 5, 0.8);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.detail-file-id, .detail-category, .detail-date {
+  font-size: 20rpx;
+  color: rgba(5, 5, 5, 0.6);
+  letter-spacing: 0.1em;
+}
+
+/* 照片/图片 */
+.detail-photo {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-color: rgba(5, 5, 5, 0.8);
+  position: relative;
+  margin-bottom: 32rpx;
+  border-radius: 4rpx;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  transform: rotate(2deg);
+}
+
+.photo-image {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(0.3) contrast(1.2) brightness(0.8);
+}
+
+.photo-pin {
+  position: absolute;
+  top: -16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 48rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.pin-icon {
+  font-size: 24rpx;
+}
+
+.photo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(122, 22, 22, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* 线索文本内容 */
+.detail-text {
+  margin-bottom: 32rpx;
+}
+
+.text-content {
+  font-size: 28rpx;
+  color: rgba(5, 5, 5, 0.8);
+  line-height: 1.8;
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+/* 标记印章 */
+.detail-stamp {
+  display: inline-block;
+  border: 4px solid rgba(122, 22, 22, 0.4);
+  padding: 16rpx 24rpx;
+  transform: rotate(-5deg);
+  margin-top: 24rpx;
+  opacity: 0.7;
+}
+
+.stamp-text {
+  font-size: 28rpx;
+  color: #7A1616;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* 底部装饰 */
+.detail-grime-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 192rpx;
+  height: 192rpx;
+  background: linear-gradient(to bottom left, rgba(5, 5, 5, 0.3), transparent);
+  pointer-events: none;
+}
+
+.detail-grime-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 256rpx;
+  height: 256rpx;
+  background: linear-gradient(to top right, rgba(5, 5, 5, 0.4), transparent);
+  pointer-events: none;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 24rpx;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  color: #dac1bf;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 24rpx 32rpx 68rpx;
+  background-color: rgba(14, 14, 14, 0.95);
+  border-top: 1px solid rgba(84, 67, 65, 0.3);
+  z-index: 50;
+}
+
+.bottom-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.bottom-button:active {
+  transform: scale(0.95);
+  background-color: rgba(28, 27, 27, 0.8);
+}
+
+.primary-button {
+  background-color: rgba(122, 22, 22, 0.3);
+  border-color: rgba(122, 22, 22, 0.6);
+}
+
+.primary-button:active {
+  background-color: rgba(122, 22, 22, 0.5);
+}
+
+.button-icon {
+  font-size: 32rpx;
+}
+
+.button-text {
+  font-size: 24rpx;
+  color: #e5e2e1;
+  letter-spacing: 0.1em;
+}
+
+/* 按钮悬停效果 */
+.button-hover {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 纸张纹理效果 */
+.detail-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("https://www.transparenttextures.com/patterns/aged-paper.png");
+  background-color: #e1c299;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  .clue-sidebar {
+    width: 200rpx;
+  }
+
+  .clue-item {
+    padding: 16rpx 12rpx;
+  }
+
+  .clue-name {
+    font-size: 24rpx;
+  }
+
+  .detail-content {
+    padding: 24rpx;
+  }
+
+  .detail-title {
+    font-size: 32rpx;
+  }
+
+  .text-content {
+    font-size: 24rpx;
+  }
+}
+
+@media (max-height: 600px) {
+  .top-nav {
+    padding-top: 60rpx;
+    padding-bottom: 16rpx;
+  }
+
+  .bottom-bar {
+    padding: 16rpx 32rpx 48rpx;
+  }
+
+  .bottom-button {
+    padding: 12rpx 16rpx;
+  }
+
+  .button-text {
+    font-size: 20rpx;
+  }
+}

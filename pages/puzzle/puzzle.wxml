@@ -1,0 +1,198 @@
+<!-- pages/puzzle/puzzle.wxml - 谜题界面 -->
+<view class="puzzle-page">
+  <!-- 背景图片 -->
+  <image
+    class="background-image"
+    src="{{background}}"
+    mode="aspectFill"
+  />
+
+  <!-- 暗角效果 -->
+  <view class="vignette-overlay" />
+
+  <!-- 顶部导航 -->
+  <view class="top-nav">
+    <view class="nav-back" bindtap="onBack" hover-class="button-hover">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">{{puzzleName}}</text>
+    <view class="nav-hint" bindtap="onShowHint" hover-class="button-hover">
+      <text class="hint-icon">💡</text>
+    </view>
+  </view>
+
+  <!-- 谜题内容区域 -->
+  <view class="puzzle-content">
+    <!-- 谜题描述 -->
+    <view class="puzzle-description">
+      <text class="description-text">{{description}}</text>
+    </view>
+
+    <!-- 密码锁谜题 -->
+    <view class="puzzle-type password-type" wx:if="{{puzzleType === 'password'}}">
+      <view class="password-input">
+        <input
+          class="password-field"
+          type="number"
+          maxlength="4"
+          placeholder="输入密码"
+          value="{{userInput}}"
+          bindinput="onPasswordInput"
+          focus="{{true}}"
+        />
+      </view>
+      <view class="password-hint">
+        <text class="hint-text">提示：{{currentClue}}</text>
+      </view>
+    </view>
+
+    <!-- 符号谜题 -->
+    <view class="puzzle-type symbol-type" wx:if="{{puzzleType === 'symbol'}}">
+      <view class="symbol-slots">
+        <view
+          class="symbol-slot {{item ? 'slot-filled' : ''}}"
+          wx:for="{{symbolSlots}}"
+          wx:key="index"
+          bindtap="onSymbolSlotTap"
+          data-index="{{index}}"
+        >
+          <text class="symbol-icon" wx:if="{{item}}">{{item.icon}}</text>
+          <text class="slot-placeholder" wx:if="{{!item}}">?</text>
+        </view>
+      </view>
+      <view class="symbol-choices">
+        <view
+          class="symbol-choice {{selectedSymbol === item.id ? 'choice-selected' : ''}}"
+          wx:for="{{availableSymbols}}"
+          wx:key="id"
+          bindtap="onSymbolChoiceTap"
+          data-symbol="{{item}}"
+        >
+          <text class="choice-icon">{{item.icon}}</text>
+          <text class="choice-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 谜语谜题 -->
+    <view class="puzzle-type riddle-type" wx:if="{{puzzleType === 'riddle'}}">
+      <view class="riddle-text">
+        <text class="riddle-content">{{riddle}}</text>
+      </view>
+      <view class="riddle-input">
+        <input
+          class="riddle-field"
+          type="text"
+          placeholder="输入你的答案"
+          value="{{userInput}}"
+          bindinput="onRiddleInput"
+          focus="{{true}}"
+        />
+      </view>
+    </view>
+
+    <!-- 物品组合谜题 -->
+    <view class="puzzle-type combination-type" wx:if="{{puzzleType === 'combination'}}">
+      <view class="combination-slots">
+        <view
+          class="combination-slot"
+          wx:for="{{combinationSlots}}"
+          wx:key="index"
+        >
+          <image
+            wx:if="{{item}}"
+            class="slot-item-icon"
+            src="{{item.icon}}"
+            mode="aspectFit"
+          />
+          <text wx:if="{{!item}}" class="slot-placeholder">空</text>
+        </view>
+        <text class="combination-plus" wx:if="{{combinationSlots.length > 1}}">+</text>
+      </view>
+      <view class="combination-inventory">
+        <text class="inventory-title">选择物品：</text>
+        <view class="inventory-items">
+          <view
+            class="inventory-item {{item.selected ? 'item-selected' : ''}}"
+            wx:for="{{availableItems}}"
+            wx:key="id"
+            bindtap="onCombinationItemTap"
+            data-item="{{item}}"
+          >
+            <image class="item-icon" src="{{item.icon}}" mode="aspectFit" />
+            <text class="item-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 顺序谜题 -->
+    <view class="puzzle-type sequence-type" wx:if="{{puzzleType === 'sequence'}}">
+      <view class="sequence-wheels">
+        <view
+          class="sequence-wheel"
+          wx:for="{{wheels}}"
+          wx:key="index"
+          bindtap="onWheelTap"
+          data-index="{{index}}"
+        >
+          <text class="wheel-symbol">{{currentSequence[index] || '?'}}</text>
+          <view class="wheel-controls">
+            <text class="wheel-up" bindtap="onWheelUp" data-index="{{index}}">▲</text>
+            <text class="wheel-down" bindtap="onWheelDown" data-index="{{index}}">▼</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 线索区域 -->
+    <view class="clues-section" wx:if="{{showClues}}">
+      <text class="clues-title">线索：</text>
+      <view class="clues-list">
+        <text class="clue-item" wx:for="{{clues}}" wx:key="index">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="attempts-info">
+      <text class="attempts-text">剩余尝试：{{remainingAttempts}}/{{maxAttempts}}</text>
+    </view>
+    <view class="action-buttons">
+      <view class="action-button" bindtap="onShowClues" hover-class="button-hover">
+        <text class="button-text">查看线索</text>
+      </view>
+      <view class="action-button primary-button" bindtap="onSubmit" hover-class="button-hover">
+        <text class="button-text">提交答案</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果弹窗 -->
+  <view class="result-modal" wx:if="{{showResult}}">
+    <view class="modal-overlay" bindtap="onCloseResult" />
+    <view class="result-content">
+      <text class="result-icon">{{resultIcon}}</text>
+      <text class="result-title">{{resultTitle}}</text>
+      <text class="result-message">{{resultMessage}}</text>
+
+      <!-- 奖励显示 -->
+      <view class="reward-section" wx:if="{{reward}}">
+        <text class="reward-title">获得奖励：</text>
+        <view class="reward-items">
+          <view class="reward-item" wx:for="{{reward.items}}" wx:key="index">
+            <text class="reward-text">{{item}}</text>
+          </view>
+          <view class="reward-item" wx:if="{{reward.clue}}">
+            <text class="reward-text">新线索</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-button" bindtap="onCloseResult">
+        <text class="button-text">继续</text>
+      </view>
+    </view>
+  </view>
+</view>

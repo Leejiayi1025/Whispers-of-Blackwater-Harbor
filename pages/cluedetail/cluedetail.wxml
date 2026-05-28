@@ -1,0 +1,143 @@
+<!-- pages/cluedetail/cluedetail.wxml - 线索档案详情页 -->
+<view class="cluedetail-page">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view
+      class="nav-back"
+      bindtap="onBack"
+      hover-class="button-hover"
+    >
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">线索档案</text>
+    <view
+      class="nav-settings"
+      bindtap="onSettings"
+      hover-class="button-hover"
+    >
+      <text class="settings-icon">⚙️</text>
+    </view>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 左侧线索列表 -->
+    <view class="clue-sidebar">
+      <view class="sidebar-header">
+        <text class="sidebar-title">ARCHIVE CATEGORY: DOCUMENTS</text>
+      </view>
+
+      <scroll-view
+        class="clue-list"
+        scroll-y
+        scroll-with-animation
+      >
+        <view
+          class="clue-item {{selectedClue && selectedClue.id === clue.id ? 'clue-selected' : ''}}"
+          wx:for="{{clues}}"
+          wx:key="id"
+          bindtap="onClueSelect"
+          data-clue="{{item}}"
+          data-id="{{item.id}}"
+        >
+          <view class="clue-header">
+            <text class="clue-id">FILE #{{item.fileId}}</text>
+            <view
+              class="clue-badge"
+              wx:if="{{item.isNew}}"
+            >
+              <text class="badge-dot" />
+            </view>
+          </view>
+          <text class="clue-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 右侧线索详情 -->
+    <view class="clue-detail">
+      <!-- 线索内容 -->
+      <scroll-view
+        class="detail-content"
+        scroll-y
+        scroll-with-animation
+        wx:if="{{selectedClue}}"
+      >
+        <!-- 档案头部 -->
+        <view class="detail-header">
+          <view class="header-left">
+            <text class="detail-title">{{selectedClue.name}}</text>
+            <text class="detail-file-id">档案编号: {{selectedClue.fileId}}</text>
+          </view>
+          <view class="header-right">
+            <text class="detail-category">分类: {{selectedClue.category}}</text>
+            <text class="detail-date">日期: {{selectedClue.date}}</text>
+          </view>
+        </view>
+
+        <!-- 照片/图片 -->
+        <view class="detail-photo" wx:if="{{selectedClue.photo}}">
+          <image
+            class="photo-image"
+            src="{{selectedClue.photo}}"
+            mode="aspectFill"
+          />
+          <view class="photo-pin">
+            <text class="pin-icon">📌</text>
+          </view>
+          <view class="photo-overlay" />
+        </view>
+
+        <!-- 线索文本内容 -->
+        <view class="detail-text">
+          <text class="text-content">{{selectedClue.content}}</text>
+        </view>
+
+        <!-- 标记印章 -->
+        <view class="detail-stamp" wx:if="{{selectedClue.isDangerous}}">
+          <text class="stamp-text">已标记: 极其危险</text>
+        </view>
+
+        <!-- 底部装饰 -->
+        <view class="detail-grime-top" />
+        <view class="detail-grime-bottom" />
+      </scroll-view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{!selectedClue}}">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">选择左侧线索查看详情</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{selectedClue}}">
+    <view
+      class="bottom-button"
+      bindtap="onMarkImportant"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">🔖</text>
+      <text class="button-text">标记重要</text>
+    </view>
+
+    <view
+      class="bottom-button"
+      bindtap="onAddNote"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">✏️</text>
+      <text class="button-text">添加备注</text>
+    </view>
+
+    <view
+      class="bottom-button primary-button"
+      bindtap="onExportToClueWall"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">📤</text>
+      <text class="button-text">导出到线索墙</text>
+    </view>
+  </view>
+</view>

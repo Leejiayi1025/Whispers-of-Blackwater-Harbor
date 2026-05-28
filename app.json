@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/menu/menu",
+    "pages/game/game",
+    "pages/inventory/inventory",
+    "pages/cluewall/cluewall",
+    "pages/cluedetail/cluedetail",
+    "pages/chase/chase",
+    "pages/ending/ending",
+    "pages/save/save",
+    "pages/settings/settings",
+    "pages/pause/pause",
+    "pages/error/error",
+    "pages/puzzle/puzzle"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#050505",
+    "navigationBarTitleText": "黑水港的低语",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#050505",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

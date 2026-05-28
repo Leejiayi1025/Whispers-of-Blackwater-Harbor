@@ -1,0 +1,151 @@
+<!-- pages/ending/ending.wxml - 结局结算界面 -->
+<view class="ending-page">
+  <!-- 背景图片 -->
+  <image
+    class="background-image"
+    src="{{endingData.backgroundImage}}"
+    mode="aspectFill"
+  />
+
+  <!-- 暗角效果 -->
+  <view class="vignette-overlay" />
+
+  <!-- 颗粒纹理 -->
+  <view class="grain-overlay" />
+
+  <!-- 主要内容 -->
+  <view class="content">
+    <!-- 结局标题 -->
+    <view class="ending-title-container">
+      <text class="ending-title">{{endingData.title}}</text>
+      <text class="ending-subtitle">{{endingData.subtitle}}</text>
+    </view>
+
+    <!-- 结局CG -->
+    <view class="ending-cg">
+      <image
+        class="cg-image"
+        src="{{endingData.cgImage}}"
+        mode="aspectFill"
+      />
+      <view class="cg-overlay" />
+    </view>
+
+    <!-- 结局描述 -->
+    <view class="ending-description">
+      <text class="description-text">{{endingData.description}}</text>
+    </view>
+
+    <!-- 游戏统计 -->
+    <view class="game-stats">
+      <view class="stat-item">
+        <text class="stat-label">游戏时长</text>
+        <text class="stat-value">{{gameStats.playTime}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">理智值</text>
+        <text class="stat-value">{{gameStats.sanity}}/100</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">收集线索</text>
+        <text class="stat-value">{{gameStats.cluesFound}}/{{gameStats.totalClues}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">解锁结局</text>
+        <text class="stat-value">{{gameStats.endingsUnlocked}}/{{gameStats.totalEndings}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <view
+        class="action-button share-button"
+        bindtap="onShareEnding"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">📤</text>
+        <text class="button-text">分享结局</text>
+      </view>
+
+      <view
+        class="action-button"
+        bindtap="onViewAllEndings"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">📖</text>
+        <text class="button-text">查看所有结局</text>
+      </view>
+
+      <view
+        class="action-button"
+        bindtap="onReturnToMenu"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">🏠</text>
+        <text class="button-text">返回主菜单</text>
+      </view>
+
+      <view
+        class="action-button restart-button"
+        bindtap="onRestartGame"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">🔄</text>
+        <text class="button-text">重新开始</text>
+      </view>
+    </view>
+
+    <!-- 底部信息 -->
+    <view class="footer-info">
+      <text class="footer-text">感谢游玩《黑水港的低语》</text>
+      <text class="footer-version">V 1.0.0</text>
+    </view>
+  </view>
+
+  <!-- 所有结局弹窗 -->
+  <view class="endings-modal" wx:if="{{showAllEndings}}">
+    <view class="modal-overlay" bindtap="onCloseEndingsModal" />
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">所有结局</text>
+        <view
+          class="modal-close"
+          bindtap="onCloseEndingsModal"
+          hover-class="button-hover"
+        >
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+
+      <scroll-view
+        class="endings-list"
+        scroll-y
+        scroll-with-animation
+      >
+        <view
+          class="ending-item {{ending.unlocked ? '' : 'ending-locked'}}"
+          wx:for="{{allEndings}}"
+          wx:key="id"
+          bindtap="onEndingTap"
+          data-ending="{{item}}"
+          data-id="{{item.id}}"
+        >
+          <view class="ending-item-header">
+            <text class="ending-item-title">{{item.title}}</text>
+            <view
+              class="ending-badge"
+              wx:if="{{item.unlocked}}"
+            >
+              <text class="badge-text">已解锁</text>
+            </view>
+          </view>
+          <text class="ending-item-description">{{item.shortDescription}}</text>
+          <view class="ending-item-lock" wx:if="{{!item.unlocked}}">
+            <text class="lock-icon">🔒</text>
+            <text class="lock-text">未解锁</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

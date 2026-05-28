@@ -1,0 +1,281 @@
+/* pages/menu/menu.wxss - 主菜单页样式 */
+
+.menu-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+  filter: sepia(0.2) contrast(1.1) brightness(0.7);
+}
+
+.content {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 32rpx;
+}
+
+/* 标题样式 */
+.title-section {
+  text-align: center;
+  margin-bottom: 100rpx;
+  margin-top: 200rpx;
+}
+
+.game-title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #ffb3ad;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 15px rgba(255, 179, 173, 0.3);
+  margin-bottom: 16rpx;
+}
+
+.game-subtitle {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #dac1bf;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* 菜单按钮组 */
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32rpx;
+  width: 100%;
+  max-width: 600rpx;
+  margin-bottom: 80rpx;
+}
+
+.menu-button {
+  width: 100%;
+  height: 100rpx;
+  background: linear-gradient(135deg, #1c1b1b 0%, #353534 100%);
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.menu-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.menu-button:active {
+  transform: scale(0.95);
+  border-color: #7A1616;
+  box-shadow: inset 0 0 30px rgba(122, 22, 22, 0.5);
+}
+
+.button-hover {
+  transform: scale(1.02);
+  border-color: #ffb3ad;
+  box-shadow: 0 0 20px rgba(255, 179, 173, 0.2);
+}
+
+.button-active {
+  border-color: #7A1616;
+  box-shadow: inset 0 0 30px rgba(122, 22, 22, 0.5);
+}
+
+.button-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.button-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #e5e2e1;
+  letter-spacing: 0.15em;
+  position: relative;
+  z-index: 1;
+}
+
+.text-disabled {
+  color: rgba(229, 226, 225, 0.5);
+}
+
+.exit-button {
+  border-color: rgba(147, 0, 10, 0.4);
+}
+
+.exit-text {
+  color: #ffb4ab;
+}
+
+.button-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255, 179, 173, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.menu-button:hover .button-glow {
+  opacity: 1;
+}
+
+/* 底部信息 */
+.footer-section {
+  position: absolute;
+  bottom: 120rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 0 32rpx;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.footer-link {
+  font-size: 24rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.footer-link:active {
+  opacity: 1;
+}
+
+.footer-divider {
+  font-size: 24rpx;
+  color: #dac1bf;
+  opacity: 0.3;
+}
+
+.version-text {
+  font-size: 20rpx;
+  color: #dac1bf;
+  opacity: 0.5;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 理智值扭曲效果 */
+.sanity-distortion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: overlay;
+  opacity: 0.2;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title-section {
+  animation: fadeIn 1s ease-out 0.5s both;
+}
+
+.menu-buttons {
+  animation: fadeIn 1s ease-out 1s both;
+}
+
+.footer-section {
+  animation: fadeIn 1s ease-out 1.5s both;
+}
+
+/* 按钮动画 */
+@keyframes buttonPulse {
+  0%, 100% { box-shadow: inset 0 0 10px rgba(122, 22, 22, 0.4); }
+  50% { box-shadow: inset 0 0 20px rgba(122, 22, 22, 0.8); }
+}
+
+.menu-button:nth-child(1) {
+  animation: buttonPulse 3s infinite ease-in-out;
+}
+
+/* 响应式调整 */
+@media (max-height: 700px) {
+  .title-section {
+    margin-bottom: 60rpx;
+    margin-top: 120rpx;
+  }
+
+  .menu-buttons {
+    gap: 24rpx;
+    margin-bottom: 60rpx;
+  }
+
+  .menu-button {
+    height: 80rpx;
+  }
+
+  .button-text {
+    font-size: 28rpx;
+  }
+}
+
+@media (max-height: 600px) {
+  .title-section {
+    margin-bottom: 40rpx;
+    margin-top: 80rpx;
+  }
+
+  .menu-buttons {
+    gap: 16rpx;
+    margin-bottom: 40rpx;
+  }
+
+  .menu-button {
+    height: 70rpx;
+  }
+
+  .footer-section {
+    bottom: 60rpx;
+  }
+}

@@ -1,0 +1,208 @@
+<!-- pages/game/game.wxml - 游戏主界面（剧情演绎版） -->
+<view class="game-page">
+  <!-- 游戏世界背景 -->
+  <image
+    class="game-world-bg"
+    src="{{background}}"
+    mode="aspectFill"
+  />
+
+  <!-- 暗角效果 -->
+  <view class="vignette-overlay" />
+
+  <!-- 颗粒纹理 -->
+  <view class="grain-overlay" />
+
+  <!-- UI层 -->
+  <view class="ui-layer {{isUIVisible ? 'ui-visible' : 'ui-hidden'}}">
+    <!-- 顶部状态栏 -->
+    <view class="top-bar">
+      <!-- 左侧：理智值和章节信息 -->
+      <view class="top-left">
+        <view class="sanity-container">
+          <view class="sanity-bar">
+            <view class="sanity-bar-fill" style="width: {{sanity}}%" />
+            <view class="sanity-bar-text">
+              <text class="sanity-label">理智值</text>
+              <text class="sanity-value">{{sanity}}/100</text>
+            </view>
+          </view>
+        </view>
+        <text class="chapter-name">{{chapterName}}</text>
+      </view>
+
+      <!-- 右侧：系统按钮 -->
+      <view class="top-right">
+        <view
+          class="system-button"
+          bindtap="onPause"
+          hover-class="button-hover"
+        >
+          <text class="system-icon">⏸</text>
+        </view>
+        <view
+          class="system-button"
+          bindtap="onHint"
+          hover-class="button-hover"
+        >
+          <text class="system-icon">💡</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 中心区域：剧情文本 -->
+    <view class="story-area" bindtap="onTextTap">
+      <!-- 文本显示区域 -->
+      <view class="text-container">
+        <text class="story-text">{{displayedText}}</text>
+        <text class="typing-cursor" wx:if="{{!isTextComplete}}">|</text>
+      </view>
+
+      <!-- 提示文字 -->
+      <view class="tap-hint" wx:if="{{!isTextComplete}}">
+        <text>点击跳过</text>
+      </view>
+    </view>
+
+    <!-- 底部：选项和操作栏 -->
+    <view class="bottom-area">
+      <!-- 选项区域 -->
+      <view class="choices-container" wx:if="{{isTextComplete && choices.length > 0}}">
+        <view
+          class="choice-button"
+          wx:for="{{choices}}"
+          wx:key="index"
+          bindtap="onChoiceTap"
+          data-index="{{index}}"
+          hover-class="choice-hover"
+        >
+          <text class="choice-text">{{item.text}}</text>
+          <text class="choice-arrow">></text>
+        </view>
+      </view>
+
+      <!-- 底部操作栏 -->
+      <view class="bottom-bar">
+        <!-- 左侧：物品栏按钮 -->
+        <view class="bottom-left">
+          <view
+            class="inventory-button"
+            bindtap="onInventoryToggle"
+            hover-class="button-hover"
+          >
+            <text class="inventory-icon">📦</text>
+            <text class="button-label">物品栏</text>
+            <view class="unread-dot" wx:if="{{hasNewItems}}" />
+          </view>
+        </view>
+
+        <!-- 中间：线索墙入口 -->
+        <view class="bottom-center">
+          <view
+            class="clue-wall-button"
+            bindtap="onOpenClueWall"
+            hover-class="button-hover"
+          >
+            <text class="clue-icon">🔍</text>
+            <text class="button-label">线索墙</text>
+            <view class="unread-dot" wx:if="{{hasNewClues}}" />
+          </view>
+        </view>
+
+        <!-- 右侧：存档按钮 -->
+        <view class="bottom-right">
+          <view
+            class="save-button"
+            bindtap="onSaveGame"
+            hover-class="button-hover"
+          >
+            <text class="save-icon">💾</text>
+            <text class="button-label">存档</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 物品栏展开面板 -->
+  <view class="inventory-panel {{isInventoryOpen ? 'panel-open' : 'panel-closed'}}">
+    <view class="panel-header">
+      <text class="panel-title">物品栏</text>
+      <view
+        class="panel-close"
+        bindtap="onInventoryClose"
+        hover-class="button-hover"
+      >
+        <text class="close-icon">✕</text>
+      </view>
+    </view>
+
+    <view class="inventory-grid">
+      <view
+        class="inventory-slot {{item ? 'slot-filled' : 'slot-empty'}}"
+        wx:for="{{inventorySlots}}"
+        wx:key="index"
+        bindtap="onItemTap"
+        data-index="{{index}}"
+        data-item="{{item}}"
+      >
+        <image
+          wx:if="{{item}}"
+          class="item-icon"
+          src="{{item.icon}}"
+          mode="aspectFit"
+        />
+        <text wx:if="{{item}}" class="item-name">{{item.name}}</text>
+        <view wx:if="{{item && item.isNew}}" class="new-badge">
+          <text class="badge-text">新</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel-footer">
+      <text class="hint-text">点击物品查看详情</text>
+    </view>
+  </view>
+
+  <!-- 暂停菜单弹窗 -->
+  <view class="pause-modal" wx:if="{{isPaused}}">
+    <view class="modal-overlay" bindtap="onResume" />
+    <view class="pause-content">
+      <text class="pause-title">游戏暂停</text>
+
+      <view class="pause-buttons">
+        <view
+          class="pause-button"
+          bindtap="onResume"
+          hover-class="button-hover"
+        >
+          <text class="button-text">继续游戏</text>
+        </view>
+
+        <view
+          class="pause-button"
+          bindtap="onSaveGame"
+          hover-class="button-hover"
+        >
+          <text class="button-text">保存游戏</text>
+        </view>
+
+        <view
+          class="pause-button"
+          bindtap="onSettings"
+          hover-class="button-hover"
+        >
+          <text class="button-text">游戏设置</text>
+        </view>
+
+        <view
+          class="pause-button exit-button"
+          bindtap="onReturnToMenu"
+          hover-class="button-hover"
+        >
+          <text class="button-text">返回主菜单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

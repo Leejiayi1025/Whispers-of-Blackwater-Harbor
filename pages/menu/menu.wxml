@@ -1,0 +1,93 @@
+<!-- pages/menu/menu.wxml - 主菜单页 -->
+<view class="menu-page">
+  <!-- 背景图片 -->
+  <image
+    class="background-image drift-animation"
+    src="/images/menu-bg.png"
+    mode="aspectFill"
+  />
+
+  <!-- 暗角效果 -->
+  <view class="vignette-overlay" />
+
+  <!-- 雾气效果 -->
+  <view class="fog-overlay" />
+
+  <!-- 颗粒纹理 -->
+  <view class="grain-overlay" />
+
+  <!-- 主要内容 -->
+  <view class="content">
+    <!-- 游戏标题 -->
+    <view class="title-section">
+      <text class="game-title">黑水港的低语</text>
+      <text class="game-subtitle">WHISPERS OF BLACKWATER PORT</text>
+    </view>
+
+    <!-- 菜单按钮组 -->
+    <view class="menu-buttons">
+      <!-- 开始新游戏 -->
+      <view
+        class="menu-button {{isStarting ? 'button-active' : ''}}"
+        bindtap="onStartNewGame"
+        hover-class="button-hover"
+      >
+        <text class="button-text">开始新游戏</text>
+        <view class="button-glow" />
+      </view>
+
+      <!-- 继续游戏 -->
+      <view
+        class="menu-button {{!hasSaveData ? 'button-disabled' : ''}}"
+        bindtap="onContinueGame"
+        hover-class="{{hasSaveData ? 'button-hover' : ''}}"
+      >
+        <text class="button-text {{!hasSaveData ? 'text-disabled' : ''}}">继续游戏</text>
+        <view class="button-glow" />
+      </view>
+
+      <!-- 存档管理 -->
+      <view
+        class="menu-button"
+        bindtap="onSaveManage"
+        hover-class="button-hover"
+      >
+        <text class="button-text">存档管理</text>
+        <view class="button-glow" />
+      </view>
+
+      <!-- 游戏设置 -->
+      <view
+        class="menu-button"
+        bindtap="onGameSettings"
+        hover-class="button-hover"
+      >
+        <text class="button-text">游戏设置</text>
+        <view class="button-glow" />
+      </view>
+
+      <!-- 退出游戏 -->
+      <view
+        class="menu-button exit-button"
+        bindtap="onExitGame"
+        hover-class="button-hover"
+      >
+        <text class="button-text exit-text">退出游戏</text>
+        <view class="button-glow" />
+      </view>
+    </view>
+
+    <!-- 底部信息 -->
+    <view class="footer-section">
+      <view class="footer-links">
+        <text class="footer-link" bindtap="onPrivacyPolicy">隐私政策</text>
+        <text class="footer-divider">|</text>
+        <text class="footer-link" bindtap="onUserAgreement">用户协议</text>
+      </view>
+      <text class="version-text">V 1.0.0</text>
+    </view>
+  </view>
+
+  <!-- 理智值扭曲效果层 -->
+  <view class="sanity-distortion" id="sanityFilter" />
+</view>

@@ -1,0 +1,499 @@
+/* pages/puzzle/puzzle.wxss - 谜题界面样式 */
+
+.puzzle-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  overflow-y: auto;
+}
+
+.background-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  filter: sepia(0.2) contrast(1.1) brightness(0.5);
+  z-index: 0;
+}
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 88rpx 32rpx 24rpx;
+  background: linear-gradient(to bottom, #050505, transparent);
+  z-index: 50;
+}
+
+.nav-back, .nav-hint {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon, .hint-icon {
+  font-size: 36rpx;
+  color: #dac1bf;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  color: #ffb3ad;
+  font-weight: 600;
+}
+
+.puzzle-content {
+  position: relative;
+  z-index: 20;
+  padding: 180rpx 32rpx 200rpx;
+}
+
+.puzzle-description {
+  background-color: rgba(5, 5, 5, 0.7);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.description-text {
+  font-size: 28rpx;
+  color: #e5e2e1;
+  line-height: 1.6;
+}
+
+/* 密码锁样式 */
+.password-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.password-input {
+  width: 100%;
+  max-width: 400rpx;
+}
+
+.password-field {
+  width: 100%;
+  height: 100rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 2px solid rgba(84, 67, 65, 0.4);
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 48rpx;
+  color: #ffb3ad;
+  letter-spacing: 0.3em;
+}
+
+.password-hint {
+  text-align: center;
+}
+
+/* 符号谜题样式 */
+.symbol-type {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.symbol-slots {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.symbol-slot {
+  width: 100rpx;
+  height: 100rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 2px solid rgba(84, 67, 65, 0.4);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-filled {
+  border-color: #7A1616;
+  background-color: rgba(122, 22, 22, 0.2);
+}
+
+.symbol-icon {
+  font-size: 48rpx;
+}
+
+.slot-placeholder {
+  font-size: 36rpx;
+  color: rgba(218, 193, 191, 0.4);
+}
+
+.symbol-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.symbol-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx;
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 8rpx;
+}
+
+.choice-selected {
+  border-color: #ffb3ad;
+  background-color: rgba(255, 179, 173, 0.1);
+}
+
+.choice-icon {
+  font-size: 40rpx;
+}
+
+.choice-name {
+  font-size: 20rpx;
+  color: #dac1bf;
+}
+
+/* 谜语样式 */
+.riddle-type {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.riddle-text {
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.riddle-content {
+  font-size: 28rpx;
+  color: #e5e2e1;
+  line-height: 1.8;
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+.riddle-input {
+  width: 100%;
+}
+
+.riddle-field {
+  width: 100%;
+  height: 80rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 2px solid rgba(84, 67, 65, 0.4);
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #e5e2e1;
+}
+
+/* 物品组合样式 */
+.combination-type {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.combination-slots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.combination-slot {
+  width: 120rpx;
+  height: 120rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 2px dashed rgba(84, 67, 65, 0.4);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-item-icon {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.combination-plus {
+  font-size: 36rpx;
+  color: #dac1bf;
+}
+
+.combination-inventory {
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.inventory-title {
+  font-size: 24rpx;
+  color: #dac1bf;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.inventory-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.inventory-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx;
+  background-color: rgba(0,0,0,0.2);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 8rpx;
+}
+
+.item-selected {
+  border-color: #7A1616;
+  background-color: rgba(122, 22, 22, 0.2);
+}
+
+.item-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.item-name {
+  font-size: 18rpx;
+  color: #dac1bf;
+}
+
+/* 顺序谜题样式 */
+.sequence-type {
+  display: flex;
+  justify-content: center;
+}
+
+.sequence-wheels {
+  display: flex;
+  gap: 16rpx;
+}
+
+.sequence-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 2px solid rgba(84, 67, 65, 0.4);
+  border-radius: 12rpx;
+  padding: 16rpx;
+  min-width: 80rpx;
+}
+
+.wheel-symbol {
+  font-size: 48rpx;
+  color: #ffb3ad;
+}
+
+.wheel-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.wheel-up, .wheel-down {
+  font-size: 24rpx;
+  color: #dac1bf;
+  padding: 4rpx 8rpx;
+}
+
+/* 线索样式 */
+.clues-section {
+  margin-top: 32rpx;
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.clues-title {
+  font-size: 24rpx;
+  color: #ffb3ad;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.clues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.clue-item {
+  font-size: 24rpx;
+  color: #dac1bf;
+  line-height: 1.4;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(14, 14, 14, 0.95);
+  border-top: 1px solid rgba(84, 67, 65, 0.3);
+  padding: 24rpx 32rpx 68rpx;
+  z-index: 50;
+}
+
+.attempts-info {
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.attempts-text {
+  font-size: 24rpx;
+  color: #dac1bf;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-button {
+  flex: 1;
+  height: 80rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary-button {
+  background-color: rgba(122, 22, 22, 0.4);
+  border-color: rgba(122, 22, 22, 0.6);
+}
+
+.button-text {
+  font-size: 28rpx;
+  color: #e5e2e1;
+}
+
+/* 结果弹窗 */
+.result-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-content {
+  position: relative;
+  width: 600rpx;
+  background-color: #201f1f;
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.result-icon {
+  font-size: 64rpx;
+}
+
+.result-title {
+  font-size: 36rpx;
+  color: #ffb3ad;
+  font-weight: 600;
+}
+
+.result-message {
+  font-size: 28rpx;
+  color: #e5e2e1;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.reward-section {
+  width: 100%;
+  background-color: rgba(122, 22, 22, 0.2);
+  border: 1px solid rgba(122, 22, 22, 0.4);
+  border-radius: 8rpx;
+  padding: 16rpx;
+}
+
+.reward-title {
+  font-size: 24rpx;
+  color: #ffb3ad;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.reward-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.reward-item {
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 4rpx;
+  padding: 8rpx 16rpx;
+}
+
+.reward-text {
+  font-size: 22rpx;
+  color: #e5e2e1;
+}
+
+.result-button {
+  width: 200rpx;
+  height: 80rpx;
+  background-color: rgba(122, 22, 22, 0.4);
+  border: 1px solid rgba(122, 22, 22, 0.6);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+}
+
+.button-hover {
+  opacity: 0.8;
+}

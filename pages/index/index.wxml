@@ -1,0 +1,65 @@
+<!-- pages/index/index.wxml - 启动加载页 -->
+<view class="loading-page">
+  <!-- 背景图片 -->
+  <image
+    class="background-image"
+    src="/images/loading-bg.png"
+    mode="aspectFill"
+  />
+
+  <!-- 暗角效果 -->
+  <view class="vignette-overlay" />
+
+  <!-- 颗粒纹理 -->
+  <view class="grain-overlay" />
+
+  <!-- 主要内容 -->
+  <view class="content">
+    <!-- 游戏Logo -->
+    <view class="logo-container">
+      <image
+        class="game-logo"
+        src="/images/logo.png"
+        mode="aspectFit"
+      />
+      <view class="logo-glow" />
+    </view>
+
+    <!-- 游戏标题 -->
+    <view class="title-container">
+      <text class="game-title">黑水港的低语</text>
+      <text class="game-subtitle">WHISPERS OF BLACKWATER PORT</text>
+    </view>
+
+    <!-- 加载进度 -->
+    <view class="loading-section">
+      <view class="loading-bar">
+        <view class="loading-bar-track" />
+        <view
+          class="loading-bar-fill"
+          style="width: {{loadingProgress}}%"
+        />
+      </view>
+      <text class="loading-text">{{loadingText}}</text>
+    </view>
+
+    <!-- 版本信息 -->
+    <view class="version-info">
+      <text class="version-text">v1.0.0</text>
+    </view>
+
+    <!-- 微信小游戏标识 -->
+    <view class="wechat-badge">
+      <text class="wechat-badge-text">微信小游戏</text>
+    </view>
+  </view>
+
+  <!-- 跳过按钮 -->
+  <view
+    class="skip-button"
+    bindtap="onSkip"
+    wx:if="{{canSkip}}"
+  >
+    <text class="skip-text">跳过</text>
+  </view>
+</view>

@@ -1,0 +1,160 @@
+<!-- pages/inventory/inventory.wxml - 物品栏展开界面 -->
+<view class="inventory-page">
+  <!-- 背景遮罩 -->
+  <view class="modal-overlay" bindtap="onClose" />
+
+  <!-- 物品栏面板 -->
+  <view class="inventory-panel">
+    <!-- 面板头部 -->
+    <view class="panel-header">
+      <text class="panel-title">物品栏</text>
+      <view
+        class="panel-close"
+        bindtap="onClose"
+        hover-class="button-hover"
+      >
+        <text class="close-icon">✕</text>
+      </view>
+    </view>
+
+    <!-- 物品格子区域 -->
+    <view class="inventory-grid">
+      <view
+        class="inventory-slot {{item ? 'slot-filled' : 'slot-empty'}}"
+        wx:for="{{inventorySlots}}"
+        wx:key="index"
+        bindtap="onItemTap"
+        data-index="{{index}}"
+        data-item="{{item}}"
+        hover-class="{{item ? 'slot-hover' : ''}}"
+      >
+        <!-- 物品图标 -->
+        <image
+          wx:if="{{item}}"
+          class="item-icon"
+          src="{{item.icon}}"
+          mode="aspectFit"
+        />
+
+        <!-- 物品名称 -->
+        <text wx:if="{{item}}" class="item-name">{{item.name}}</text>
+
+        <!-- 新物品标记 -->
+        <view wx:if="{{item && item.isNew}}" class="new-item-badge">
+          <text class="badge-text">新</text>
+        </view>
+
+        <!-- 空格子占位 -->
+        <view wx:if="{{!item}}" class="empty-slot">
+          <text class="empty-text">空</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="panel-footer">
+      <text class="footer-hint">点击物品查看详情，拖拽物品进行组合</text>
+    </view>
+  </view>
+
+  <!-- 物品详情弹窗 -->
+  <view class="item-detail-modal" wx:if="{{selectedItem}}">
+    <view class="detail-overlay" bindtap="onCloseDetail" />
+    <view class="detail-content">
+      <!-- 详情头部 -->
+      <view class="detail-header">
+        <text class="detail-title">{{selectedItem.name}}</text>
+        <view
+          class="detail-close"
+          bindtap="onCloseDetail"
+          hover-class="button-hover"
+        >
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+
+      <!-- 详情内容 -->
+      <view class="detail-body">
+        <!-- 物品预览 -->
+        <view class="item-preview">
+          <image
+            class="preview-image"
+            src="{{selectedItem.icon}}"
+            mode="aspectFit"
+          />
+        </view>
+
+        <!-- 物品描述 -->
+        <view class="item-description">
+          <text class="description-text">{{selectedItem.description}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="detail-actions">
+        <view
+          class="action-button"
+          bindtap="onItemDetail"
+          hover-class="button-hover"
+        >
+          <text class="action-icon">📋</text>
+          <text class="action-text">查看详情</text>
+        </view>
+
+        <view
+          class="action-button"
+          bindtap="onItemUse"
+          hover-class="button-hover"
+        >
+          <text class="action-icon">✋</text>
+          <text class="action-text">使用</text>
+        </view>
+
+        <view
+          class="action-button action-danger"
+          bindtap="onItemDiscard"
+          hover-class="button-hover"
+        >
+          <text class="action-icon">🗑️</text>
+          <text class="action-text">丢弃</text>
+        </view>
+      </view>
+
+      <!-- 物品组合区域 -->
+      <view class="combine-section">
+        <text class="combine-title">物品组合槽</text>
+        <view class="combine-slots">
+          <view class="combine-slot {{combineSlot1 ? 'slot-filled' : ''}}">
+            <image
+              wx:if="{{combineSlot1}}"
+              class="combine-item-icon"
+              src="{{combineSlot1.icon}}"
+              mode="aspectFit"
+            />
+            <text wx:if="{{!combineSlot1}}" class="slot-placeholder">拖入物品</text>
+          </view>
+
+          <text class="combine-plus">+</text>
+
+          <view class="combine-slot {{combineSlot2 ? 'slot-filled' : ''}}">
+            <image
+              wx:if="{{combineSlot2}}"
+              class="combine-item-icon"
+              src="{{combineSlot2.icon}}"
+              mode="aspectFit"
+            />
+            <text wx:if="{{!combineSlot2}}" class="slot-placeholder">拖入物品</text>
+          </view>
+        </view>
+
+        <view
+          class="combine-button {{canCombine ? '' : 'button-disabled'}}"
+          bindtap="onCombine"
+          hover-class="{{canCombine ? 'button-hover' : ''}}"
+        >
+          <text class="combine-button-text">尝试组合</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,419 @@
+/* pages/cluewall/cluewall.wxss - 线索墙推理界面样式 */
+
+.cluewall-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 顶部导航栏 */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 88rpx 32rpx 24rpx;
+  background: linear-gradient(to bottom, #050505, transparent);
+  z-index: 50;
+}
+
+.nav-back, .nav-close {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.nav-back:active, .nav-close:active {
+  opacity: 0.7;
+}
+
+.back-icon, .close-icon {
+  font-size: 36rpx;
+  color: #dac1bf;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  color: #ffb3ad;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 主要内容区域 */
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 左侧线索列表 */
+.clue-sidebar {
+  width: 240rpx;
+  background-color: rgba(14, 14, 14, 0.9);
+  border-right: 1px solid rgba(84, 67, 65, 0.3);
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+
+/* 筛选标签 */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  padding: 16rpx;
+  border-bottom: 1px solid rgba(84, 67, 65, 0.2);
+}
+
+.filter-tab {
+  flex: 1;
+  min-width: 80rpx;
+  height: 60rpx;
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.filter-tab:active {
+  transform: scale(0.95);
+}
+
+.tab-active {
+  background-color: rgba(122, 22, 22, 0.3);
+  border-color: #7A1616;
+}
+
+.tab-text {
+  font-size: 20rpx;
+  color: #dac1bf;
+}
+
+.tab-active .tab-text {
+  color: #ffb3ad;
+}
+
+/* 线索列表 */
+.clue-list {
+  flex: 1;
+  padding: 16rpx;
+}
+
+.clue-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 8rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.clue-item:active {
+  transform: scale(0.95);
+}
+
+.clue-selected {
+  background-color: rgba(122, 22, 22, 0.2);
+  border-color: #7A1616;
+}
+
+.clue-thumbnail {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 4rpx;
+  filter: grayscale(0.3) contrast(1.1);
+}
+
+.clue-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.clue-name {
+  font-size: 24rpx;
+  color: #e5e2e1;
+  line-height: 1.2;
+}
+
+.clue-type {
+  font-size: 20rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+}
+
+.clue-badge {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background-color: #7A1616;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px rgba(122, 22, 22, 0.6);
+}
+
+.badge-text {
+  font-size: 16rpx;
+  color: #ffb3ad;
+  font-weight: bold;
+}
+
+/* 右侧推理画布 */
+.reasoning-canvas {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(circle at center, rgba(28, 28, 28, 0.4) 0%, rgba(5, 5, 5, 1) 100%);
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* 已放置的线索 */
+.placed-clue {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  background-color: rgba(28, 27, 27, 0.9);
+  border: 2px solid rgba(84, 67, 65, 0.5);
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  z-index: 20;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 2px 4px 12px rgba(0,0,0,0.8), inset 0 0 1px rgba(255,255,255,0.1);
+}
+
+.placed-clue:active {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 4px 8px 24px rgba(0,0,0,0.9);
+  border-color: #7A1616;
+}
+
+.placed-clue-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.placed-clue-icon {
+  width: 48rpx;
+  height: 48rpx;
+  filter: grayscale(0.2) contrast(1.1);
+}
+
+.placed-clue-name {
+  font-size: 16rpx;
+  color: #dac1bf;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.placed-clue-delete {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background-color: #7A1616;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.placed-clue:hover .placed-clue-delete {
+  opacity: 1;
+}
+
+.delete-icon {
+  font-size: 14rpx;
+  color: #ffb3ad;
+}
+
+/* 连接线 */
+.connection-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.connection-line {
+  stroke: #7A1616;
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1.5s forwards ease-in-out;
+  opacity: 0.8;
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+.connection-dot {
+  fill: #7A1616;
+  filter: drop-shadow(0 0 4px rgba(122, 22, 22, 0.8));
+}
+
+/* 交互提示 */
+.canvas-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 5;
+}
+
+.hint-text {
+  font-size: 28rpx;
+  color: rgba(218, 193, 191, 0.4);
+  letter-spacing: 0.1em;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 24rpx 32rpx 68rpx;
+  background-color: rgba(14, 14, 14, 0.95);
+  border-top: 1px solid rgba(84, 67, 65, 0.3);
+  z-index: 50;
+}
+
+.bottom-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  background-color: rgba(28, 27, 27, 0.6);
+  border: 1px solid rgba(84, 67, 65, 0.3);
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.bottom-button:active {
+  transform: scale(0.95);
+  background-color: rgba(28, 27, 27, 0.8);
+}
+
+.primary-button {
+  background-color: rgba(122, 22, 22, 0.3);
+  border-color: rgba(122, 22, 22, 0.6);
+}
+
+.primary-button:active {
+  background-color: rgba(122, 22, 22, 0.5);
+}
+
+.button-icon {
+  font-size: 32rpx;
+}
+
+.button-text {
+  font-size: 24rpx;
+  color: #e5e2e1;
+  letter-spacing: 0.1em;
+}
+
+/* 按钮悬停效果 */
+.button-hover {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  .clue-sidebar {
+    width: 200rpx;
+  }
+
+  .filter-tabs {
+    gap: 4rpx;
+    padding: 12rpx;
+  }
+
+  .filter-tab {
+    min-width: 60rpx;
+    height: 50rpx;
+  }
+
+  .clue-thumbnail {
+    width: 60rpx;
+    height: 60rpx;
+  }
+
+  .clue-name {
+    font-size: 20rpx;
+  }
+
+  .placed-clue {
+    width: 100rpx;
+    height: 100rpx;
+  }
+
+  .placed-clue-icon {
+    width: 40rpx;
+    height: 40rpx;
+  }
+
+  .placed-clue-name {
+    font-size: 14rpx;
+  }
+}
+
+@media (max-height: 600px) {
+  .top-nav {
+    padding-top: 60rpx;
+    padding-bottom: 16rpx;
+  }
+
+  .bottom-bar {
+    padding: 16rpx 32rpx 48rpx;
+  }
+
+  .bottom-button {
+    padding: 12rpx 16rpx;
+  }
+
+  .button-text {
+    font-size: 20rpx;
+  }
+}

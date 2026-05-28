@@ -1,0 +1,237 @@
+/* pages/error/error.wxss - 错误提示界面样式 */
+
+.error-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 5, 5, 0.9);
+}
+
+.error-content {
+  position: relative;
+  z-index: 1;
+  width: 500rpx;
+  background-color: rgba(32, 31, 31, 0.95);
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 错误图标 */
+.error-icon-container {
+  width: 96rpx;
+  height: 96rpx;
+  background-color: rgba(147, 0, 10, 0.2);
+  border: 2px solid rgba(147, 0, 10, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+
+.error-icon {
+  font-size: 48rpx;
+}
+
+/* 错误标题 */
+.error-title {
+  font-size: 32rpx;
+  color: #e5e2e1;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 错误描述 */
+.error-message {
+  font-size: 28rpx;
+  color: #dac1bf;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 错误代码 */
+.error-code {
+  font-size: 20rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 操作按钮 */
+.error-buttons {
+  width: 100%;
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.error-button {
+  flex: 1;
+  height: 80rpx;
+  background-color: rgba(28, 27, 27, 0.8);
+  border: 1px solid rgba(84, 67, 65, 0.4);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.error-button:active {
+  transform: scale(0.95);
+  background-color: rgba(28, 27, 27, 1);
+  border-color: #7A1616;
+}
+
+.retry-button {
+  background-color: rgba(122, 22, 22, 0.3);
+  border-color: rgba(122, 22, 22, 0.6);
+}
+
+.retry-button:active {
+  background-color: rgba(122, 22, 22, 0.5);
+}
+
+.button-icon {
+  font-size: 28rpx;
+}
+
+.button-text {
+  font-size: 28rpx;
+  color: #e5e2e1;
+  letter-spacing: 0.1em;
+}
+
+/* 详细信息 */
+.error-details {
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.details-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx;
+  cursor: pointer;
+}
+
+.toggle-text {
+  font-size: 24rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+}
+
+.toggle-icon {
+  font-size: 20rpx;
+  color: #dac1bf;
+  opacity: 0.6;
+}
+
+.details-content {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background-color: rgba(5, 5, 5, 0.4);
+  border: 1px solid rgba(84, 67, 65, 0.2);
+  border-radius: 8rpx;
+}
+
+.details-text {
+  font-size: 24rpx;
+  color: #dac1bf;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 按钮悬停效果 */
+.button-hover {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  .error-content {
+    width: 90%;
+    padding: 32rpx;
+  }
+
+  .error-icon-container {
+    width: 80rpx;
+    height: 80rpx;
+  }
+
+  .error-icon {
+    font-size: 40rpx;
+  }
+
+  .error-title {
+    font-size: 28rpx;
+  }
+
+  .error-message {
+    font-size: 24rpx;
+  }
+
+  .error-button {
+    height: 70rpx;
+  }
+
+  .button-text {
+    font-size: 24rpx;
+  }
+}
+
+@media (max-height: 600px) {
+  .error-content {
+    gap: 16rpx;
+    padding: 24rpx;
+  }
+
+  .error-icon-container {
+    width: 64rpx;
+    height: 64rpx;
+  }
+
+  .error-icon {
+    font-size: 32rpx;
+  }
+
+  .error-buttons {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,96 @@
+<!-- pages/chase/chase.wxml - 追逐战紧急界面 -->
+<view class="chase-page">
+  <!-- 背景图片 -->
+  <image
+    class="background-image"
+    src="/images/scenes/chase_bg.png"
+    mode="aspectFill"
+    filter="blur(2px)"
+  />
+
+  <!-- 暗角效果 -->
+  <view class="vignette-overlay chase-vignette" />
+
+  <!-- 颗粒纹理 -->
+  <view class="grain-overlay" />
+
+  <!-- 屏幕边缘动态效果 -->
+  <view class="edge-effects">
+    <view class="edge-effect left-edge" />
+    <view class="edge-effect right-edge" />
+    <view class="edge-effect top-edge" />
+    <view class="edge-effect bottom-edge" />
+  </view>
+
+  <!-- 中心警告文字 -->
+  <view class="warning-container">
+    <text class="warning-text">快躲起来！</text>
+    <text class="warning-subtext">它们就在身后...</text>
+  </view>
+
+  <!-- 心跳条 -->
+  <view class="heartbeat-container">
+    <text class="heartbeat-label">Sanity Threshold</text>
+    <view class="heartbeat-bar">
+      <view class="heartbeat-bar-fill" style="width: {{heartbeatLevel}}%" />
+      <view class="heartbeat-bar-segments">
+        <view class="segment" />
+        <view class="segment" />
+        <view class="segment" />
+        <view class="segment" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 躲藏按钮 -->
+  <view class="hide-button-container" wx:if="{{canHide}}">
+    <view
+      class="hide-button"
+      bindtap="onHide"
+      hover-class="hide-button-hover"
+    >
+      <view class="hide-button-pulse" />
+      <view class="hide-button-inner">
+        <text class="hide-button-icon">👁️‍🗨️</text>
+        <text class="hide-button-text">躲藏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 躲藏状态 -->
+  <view class="hiding-state" wx:if="{{isHiding}}">
+    <view class="hiding-overlay" />
+    <view class="hiding-content">
+      <text class="hiding-text">你在黑暗中屏住了呼吸...</text>
+      <view class="hiding-progress">
+        <view class="hiding-progress-bar" style="width: {{hidingProgress}}%" />
+      </view>
+      <text class="hiding-hint">保持安静，不要发出声音...</text>
+    </view>
+  </view>
+
+  <!-- 被发现状态 -->
+  <view class="discovered-state" wx:if="{{isDiscovered}}">
+    <view class="discovered-overlay" />
+    <view class="discovered-content">
+      <text class="discovered-text">你被发现了！</text>
+      <text class="discovered-subtext">快跑！</text>
+    </view>
+  </view>
+
+  <!-- 追逐战结果 -->
+  <view class="chase-result" wx:if="{{chaseResult}}">
+    <view class="result-overlay" />
+    <view class="result-content">
+      <text class="result-title">{{chaseResult.title}}</text>
+      <text class="result-message">{{chaseResult.message}}</text>
+      <view
+        class="result-button"
+        bindtap="onContinue"
+        hover-class="button-hover"
+      >
+        <text class="button-text">继续</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,219 @@
+<!-- pages/save/save.wxml - 存档/读档界面 -->
+<view class="save-page">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view
+      class="nav-back"
+      bindtap="onBack"
+      hover-class="button-hover"
+    >
+      <text class="back-icon">←</text>
+    </view>
+
+    <view class="nav-tabs">
+      <view
+        class="nav-tab {{currentTab === 'save' ? 'tab-active' : ''}}"
+        bindtap="onTabChange"
+        data-tab="save"
+      >
+        <text class="tab-text">存档</text>
+      </view>
+      <view
+        class="nav-tab {{currentTab === 'load' ? 'tab-active' : ''}}"
+        bindtap="onTabChange"
+        data-tab="load"
+      >
+        <text class="tab-text">读档</text>
+      </view>
+    </view>
+
+    <view
+      class="nav-close"
+      bindtap="onClose"
+      hover-class="button-hover"
+    >
+      <text class="close-icon">✕</text>
+    </view>
+  </view>
+
+  <!-- 存档槽位区域 -->
+  <view class="save-slots-container">
+    <scroll-view
+      class="save-slots-scroll"
+      scroll-y
+      scroll-with-animation
+    >
+      <view class="save-slots-grid">
+        <view
+          class="save-slot {{slot.isEmpty ? 'slot-empty' : 'slot-filled'}}"
+          wx:for="{{saveSlots}}"
+          wx:key="index"
+          bindtap="onSlotTap"
+          data-index="{{index}}"
+          data-slot="{{item}}"
+          hover-class="{{item.isEmpty && currentTab === 'load' ? '' : 'slot-hover'}}"
+        >
+          <!-- 存档缩略图 -->
+          <view class="slot-thumbnail">
+            <image
+              wx:if="{{!slot.isEmpty}}"
+              class="thumbnail-image"
+              src="{{slot.thumbnail}}"
+              mode="aspectFill"
+            />
+            <view wx:if="{{slot.isEmpty}}" class="thumbnail-empty">
+              <text class="empty-text">空存档</text>
+            </view>
+          </view>
+
+          <!-- 存档信息 -->
+          <view class="slot-info">
+            <text class="slot-time" wx:if="{{!slot.isEmpty}}">{{slot.saveTime}}</text>
+            <text class="slot-chapter" wx:if="{{!slot.isEmpty}}">{{slot.chapterName}}</text>
+            <view class="slot-sanity" wx:if="{{!slot.isEmpty}}">
+              <text class="sanity-label">理智值:</text>
+              <text class="sanity-value">{{slot.sanity}}/100</text>
+            </view>
+            <text class="slot-empty-text" wx:if="{{slot.isEmpty}}">空</text>
+          </view>
+
+          <!-- 操作按钮 -->
+          <view class="slot-actions" wx:if="{{!slot.isEmpty}}">
+            <view
+              class="slot-action delete-action"
+              catchtap="onDeleteSave"
+              data-index="{{index}}"
+            >
+              <text class="action-icon">🗑️</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view
+      class="bottom-button"
+      bindtap="onNewSave"
+      hover-class="button-hover"
+      wx:if="{{currentTab === 'save'}}"
+    >
+      <text class="button-icon">💾</text>
+      <text class="button-text">新建存档</text>
+    </view>
+
+    <view
+      class="bottom-button"
+      bindtap="onDeleteAllSaves"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">🗑️</text>
+      <text class="button-text">删除存档</text>
+    </view>
+
+    <view
+      class="bottom-button"
+      bindtap="onExportSaves"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">📤</text>
+      <text class="button-text">导出存档</text>
+    </view>
+
+    <view
+      class="bottom-button"
+      bindtap="onImportSaves"
+      hover-class="button-hover"
+    >
+      <text class="button-icon">📥</text>
+      <text class="button-text">导入存档</text>
+    </view>
+  </view>
+
+  <!-- 存档详情弹窗 -->
+  <view class="save-detail-modal" wx:if="{{selectedSlot}}">
+    <view class="modal-overlay" bindtap="onCloseDetail" />
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">存档详情</text>
+        <view
+          class="modal-close"
+          bindtap="onCloseDetail"
+          hover-class="button-hover"
+        >
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+
+      <view class="modal-body">
+        <view class="detail-thumbnail">
+          <image
+            class="detail-image"
+            src="{{selectedSlot.thumbnail}}"
+            mode="aspectFill"
+          />
+        </view>
+
+        <view class="detail-info">
+          <view class="detail-item">
+            <text class="detail-label">存档时间</text>
+            <text class="detail-value">{{selectedSlot.saveTime}}</text>
+          </view>
+
+          <view class="detail-item">
+            <text class="detail-label">章节</text>
+            <text class="detail-value">{{selectedSlot.chapterName}}</text>
+          </view>
+
+          <view class="detail-item">
+            <text class="detail-label">理智值</text>
+            <text class="detail-value">{{selectedSlot.sanity}}/100</text>
+          </view>
+
+          <view class="detail-item">
+            <text class="detail-label">游戏时长</text>
+            <text class="detail-value">{{selectedSlot.playTime}}</text>
+          </view>
+
+          <view class="detail-item">
+            <text class="detail-label">收集线索</text>
+            <text class="detail-value">{{selectedSlot.cluesFound}}/{{selectedSlot.totalClues}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <view
+          class="modal-button"
+          bindtap="onLoadSave"
+          data-index="{{selectedSlotIndex}}"
+          wx:if="{{currentTab === 'load'}}"
+          hover-class="button-hover"
+        >
+          <text class="button-text">读取存档</text>
+        </view>
+
+        <view
+          class="modal-button"
+          bindtap="onOverwriteSave"
+          data-index="{{selectedSlotIndex}}"
+          wx:if="{{currentTab === 'save'}}"
+          hover-class="button-hover"
+        >
+          <text class="button-text">覆盖存档</text>
+        </view>
+
+        <view
+          class="modal-button delete-button"
+          bindtap="onDeleteSaveConfirm"
+          data-index="{{selectedSlotIndex}}"
+          hover-class="button-hover"
+        >
+          <text class="button-text">删除存档</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

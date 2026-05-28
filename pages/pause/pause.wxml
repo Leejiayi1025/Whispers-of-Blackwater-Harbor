@@ -1,0 +1,53 @@
+<!-- pages/pause/pause.wxml - 暂停界面 -->
+<view class="pause-page">
+  <!-- 半透明遮罩 -->
+  <view class="modal-overlay" bindtap="onResume" />
+
+  <!-- 暂停内容 -->
+  <view class="pause-content">
+    <!-- 标题 -->
+    <text class="pause-title">游戏暂停</text>
+
+    <!-- 按钮组 -->
+    <view class="pause-buttons">
+      <view
+        class="pause-button"
+        bindtap="onResume"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">▶</text>
+        <text class="button-text">继续游戏</text>
+      </view>
+
+      <view
+        class="pause-button"
+        bindtap="onSaveGame"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">💾</text>
+        <text class="button-text">存档管理</text>
+      </view>
+
+      <view
+        class="pause-button"
+        bindtap="onSettings"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">⚙️</text>
+        <text class="button-text">游戏设置</text>
+      </view>
+
+      <view
+        class="pause-button exit-button"
+        bindtap="onReturnToMenu"
+        hover-class="button-hover"
+      >
+        <text class="button-icon">🏠</text>
+        <text class="button-text">返回主菜单</text>
+      </view>
+    </view>
+
+    <!-- 提示文字 -->
+    <text class="pause-hint">游戏已暂停</text>
+  </view>
+</view>
